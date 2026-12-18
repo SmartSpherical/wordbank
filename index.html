@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WordBank: Vocabulary Builder App for 11 Languages | Android</title>
+<meta name="description" content="Collect words from anything you read, get definitions in 11 languages, and remember them with flashcards, quizzes and calligraphy on a spaced-review schedule. Free on Android.">
+<link rel="canonical" href="https://smartspherical.github.io/wordbank/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0c2629">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="SmartSphere">
+<meta name="google-play-app" content="app-id=com.smartspherical.wordbank">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WordBank">
+<meta property="og:title" content="WordBank: a vocabulary builder for 11 languages">
+<meta property="og:description" content="Save words from anything you read or hear. WordBank looks them up, translates them, and brings them back in five games so they stick.">
+<meta property="og:url" content="https://smartspherical.github.io/wordbank/">
+<meta property="og:image" content="https://smartspherical.github.io/wordbank/img/og-image.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="WordBank: the word water in English, Spanish, Chinese, French, German, Korean, Russian, Arabic and Japanese">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WordBank: a vocabulary builder for 11 languages">
+<meta name="twitter:description" content="Save words from anything you read. Definitions in 11 languages, five games, one review schedule. Free on Google Play.">
+<meta name="twitter:image" content="https://smartspherical.github.io/wordbank/img/og-image.jpg">
+
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://smartspherical.github.io/#org",
+      "name": "SmartSphere",
+      "url": "https://smartspherical.github.io/",
+      "sameAs": ["https://github.com/SmartSpherical"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://smartspherical.github.io/wordbank/#site",
+      "url": "https://smartspherical.github.io/wordbank/",
+      "name": "WordBank",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://smartspherical.github.io/#org"}
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://smartspherical.github.io/wordbank/#app",
+      "name": "WordBank",
+      "alternateName": "WordBank vocabulary builder",
+      "description": "A vocabulary builder for Android. Add words by typing, dictating, pasting or photographing text in eleven languages; WordBank looks up definitions and translations, and five games on one spaced-review schedule help you remember them.",
+      "url": "https://smartspherical.github.io/wordbank/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.smartspherical.wordbank",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.smartspherical.wordbank",
+      "operatingSystem": "Android 8.0 or later",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Language learning",
+      "softwareVersion": "2.17.8",
+      "image": "https://smartspherical.github.io/wordbank/img/icon-512.png",
+      "screenshot": [
+        "https://smartspherical.github.io/wordbank/img/01-add-words.jpg",
+        "https://smartspherical.github.io/wordbank/img/03-definitions.jpg",
+        "https://smartspherical.github.io/wordbank/img/04-flashcards.jpg",
+        "https://smartspherical.github.io/wordbank/img/06-calligraphy.jpg"
+      ],
+      "inLanguage": ["en", "zh-Hans", "zh-Hant", "es", "fr", "de", "ja", "ko", "ru", "ar", "hi"],
+      "featureList": [
+        "Add words by typing, dictating, pasting or photographing text",
+        "Definitions and translations in 11 languages",
+        "Flashcards, Quiz, Spelling, Match and Calligraphy games",
+        "Spaced-repetition review schedule with a daily streak",
+        "Animated Chinese stroke order",
+        "14 ready-made topics of words and phrases",
+        "Groups you can share as a file",
+        "Backup and restore to a file",
+        "No account needed"
+      ],
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "publisher": {"@id": "https://smartspherical.github.io/#org"}
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://smartspherical.github.io/wordbank/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "Is WordBank free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WordBank is free to download from Google Play and shows ads. An in-app purchase removes the ads."}},
+        {"@type": "Question", "name": "Which languages does WordBank support?", "acceptedAnswer": {"@type": "Answer", "text": "English, Simplified Chinese, Traditional Chinese, Spanish, French, German, Japanese, Korean, Russian, Arabic and Hindi. The language of each word is detected automatically, and the app itself is available in all eleven, including right-to-left Arabic."}},
+        {"@type": "Question", "name": "How does WordBank help me remember words?", "acceptedAnswer": {"@type": "Answer", "text": "Five games, Flashcards, Quiz, Spelling, Match and Calligraphy, all feed one spaced-review schedule, which brings each word back when you're due to see it again and tracks your daily streak."}},
+        {"@type": "Question", "name": "Can I practise writing Chinese characters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Calligraphy game lets you trace words with a brush and earn up to three stars, and Chinese characters show their stroke order as an animation."}},
+        {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. There are no accounts. Your words are stored on your phone, and you can back everything up to a file and restore it on a new phone."}},
+        {"@type": "Question", "name": "Does WordBank work without a connection?", "acceptedAnswer": {"@type": "Answer", "text": "Words are saved before they're looked up, so a lost connection can't lose them. Definitions, and sentences while you're offline, are translated on your phone once the language files have downloaded."}},
+        {"@type": "Question", "name": "Which phones can run WordBank?", "acceptedAnswer": {"@type": "Answer", "text": "Any Android phone or tablet running Android 8.0 or later."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant.woff2) format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-italic.woff2) format("woff2");font-weight:500 600;font-style:italic;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  --deep:#0c2629;--deep2:#113438;--deep3:#18454a;
+  --teal:#3d8c86;--sage:#b5c79a;--mist:#d9e3cc;
+  --paper:#fbf9f3;--paper2:#f1ede3;--ink:#132225;--ink2:#4a5a5c;
+  --seal:#c9432f;
+  --cream:#f4f1ea;--soft:#a8bcbb;
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --cjk:"PingFang SC","Hiragino Sans GB","Noto Serif CJK SC","Source Han Serif SC","Songti SC","Microsoft YaHei",serif;
+  --pad:max(5vw,16px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:var(--cream);font:16px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,56px)}
+p{margin:0}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);color:var(--ink);padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+.band{padding:clamp(64px,9vw,128px) var(--pad)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:34em}
+
+/* buttons */
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.play{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:8px 22px 8px 16px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.1;box-shadow:0 10px 30px -10px rgba(0,0,0,.6),inset 0 -2px 0 rgba(0,0,0,.08);transition:transform .2s}
+.play:hover{transform:translateY(-2px)}
+.play small{display:block;font-weight:500;font-size:13px;color:var(--ink2)}
+.play svg{width:26px;height:26px;flex:none}
+.ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border-radius:999px;border:1px solid rgba(217,227,204,.35);color:var(--mist);text-decoration:none;font-weight:600}
+.ghost:hover{border-color:var(--sage)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:12px var(--pad);transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(12,38,41,.94);box-shadow:0 1px 0 rgba(217,227,204,.1)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:26px;font-weight:600}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:10px 12px;text-decoration:none;color:var(--soft);font-size:15px;font-weight:500;border-radius:8px}
+.nav ul a:hover{color:var(--cream)}
+.nav .play{min-height:44px;padding:6px 16px 6px 12px;font-size:14px}
+.nav .play svg{width:20px;height:20px}
+@media(max-width:960px){.nav ul{display:none}.nav .play{margin-left:auto}}
+@media(max-width:420px){.nav .play span{display:none}.nav .play{padding:6px 12px}}
+
+/* ============ HERO ============ */
+.hero{position:relative;height:540vh;background:radial-gradient(120% 80% at 70% 40%,var(--deep3),var(--deep) 60%)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding:72px var(--pad) 24px;gap:clamp(16px,3vw,48px)}
+.copy{position:relative;z-index:3;display:grid;align-self:center}
+.copy>*{grid-area:1/1}
+.intro,.chapters{transition:opacity .5s,transform .5s}
+.kicker{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--sage);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,5.4vw,76px);line-height:1;margin-bottom:22px}
+.hero .lede{margin-bottom:30px}
+.hint{display:flex;align-items:center;gap:12px;margin-top:34px;color:var(--soft);font-size:14px}
+.hint i{display:block;width:1px;height:40px;background:linear-gradient(var(--sage),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.chapters{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+.chapters::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:rgba(217,227,204,.18)}
+.chapters::after{content:"";position:absolute;left:0;top:8px;width:1px;height:calc(100% - 16px);background:var(--sage);transform-origin:top;transform:scaleY(var(--prog,0))}
+.chapters li{padding:12px 0;opacity:.38;transition:opacity .4s}
+.chapters li.on{opacity:1}
+.chapters h2{font-size:clamp(26px,2.6vw,36px);cursor:pointer}
+.chapters p{color:var(--soft);display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}
+.chapters p>span{overflow:hidden}
+.chapters li.on p{grid-template-rows:1fr;margin-top:10px}
+.chapters .cta{margin-top:22px;padding-left:0}
+.chapters .end{opacity:0;transition:opacity .4s}
+.chapters.done .end{opacity:1}
+
+.stage{position:relative;height:100%;perspective:2400px;perspective-origin:50% 35%;z-index:2}
+.glyphs{position:absolute;inset:0;pointer-events:none;z-index:0}
+.glyphs span{position:absolute;font-family:var(--serif);color:var(--mist);opacity:.07;white-space:nowrap;will-change:transform}
+.lamp{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(232,240,214,.22),rgba(232,240,214,.06) 45%,transparent 70%);opacity:.35;pointer-events:none}
+.floor{position:absolute;left:50%;top:50%;width:calc(var(--W,300px)*2.3);height:calc(var(--W,300px)*.5);translate:-50% calc(var(--W,300px)*.62);background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none}
+
+.book{--H:calc(var(--W,300px)*1.38);position:absolute;left:50%;top:50%;width:var(--W,300px);height:var(--H);margin-top:calc(var(--H)/-2);transform-style:preserve-3d;transform-origin:0 50%;will-change:transform}
+.board{position:absolute;left:0;top:-7px;width:calc(100% + 9px);height:calc(100% + 14px);border-radius:2px 8px 8px 2px;background:linear-gradient(160deg,#1d5157,#0f3236);box-shadow:0 40px 60px -30px rgba(0,0,0,.8)}
+.leaf,.base{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%}
+.base{transform:translateZ(1px)}
+.face{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;container-type:size;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.face.back{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--s,0);background:linear-gradient(to right,rgba(19,34,37,.4),rgba(19,34,37,.05) 70%)}
+.face.back::after{background:linear-gradient(to left,rgba(19,34,37,.4),rgba(19,34,37,.05) 70%)}
+.page{border-radius:0 3px 3px 0;background:linear-gradient(to right,#e4dfd2,var(--paper) 9%,var(--paper) 96%,#ece8dd)}
+.back.page{border-radius:3px 0 0 3px;background:linear-gradient(to left,#e4dfd2,var(--paper) 9%,var(--paper) 96%,#ece8dd)}
+.base .page{box-shadow:2px 0 0 #e9e4d8,4px 1px 0 #ddd7c8,6px 2px 0 #d3ccbb}
+
+/* page typography, scaled to the page */
+.pi{position:absolute;inset:7cqh 9cqw 10cqh 11cqw;display:flex;flex-direction:column;gap:2.4cqh;font-size:clamp(13px,4.6cqw,16px);line-height:1.4}
+.back .pi{inset:7cqh 11cqw 10cqh 9cqw}
+.ph{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(20px,10cqw,36px);line-height:1;color:var(--ink)}
+.pk{font-size:13px;color:var(--teal);font-weight:600}
+.pn{position:absolute;bottom:3.4cqh;left:0;right:0;text-align:center;font-family:var(--serif);font-size:14px;color:#9a9a90}
+.rule{height:1px;background:linear-gradient(to right,transparent,#c9c3b3,transparent)}
+@container (max-width:230px){.fine,.tr span{display:none!important}.pn{display:none}}
+
+/* cover */
+.cover{position:absolute;left:0;top:-7px;width:calc(100% + 9px);height:calc(100% + 14px);transform-style:preserve-3d;transform-origin:0 50%}
+.cover .front{border-radius:2px 8px 8px 2px;background:
+  radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.09),transparent 55%),
+  repeating-radial-gradient(circle at 37% 41%,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),
+  linear-gradient(155deg,#22595f,#123d42 55%,#0c2d31);
+  box-shadow:inset 7px 0 10px -6px rgba(0,0,0,.6),inset -1px 0 0 rgba(255,255,255,.08);color:var(--mist)}
+.cover .front::before{content:"";position:absolute;inset:5.5cqw;border:1px solid rgba(201,214,170,.55);outline:1px solid rgba(201,214,170,.3);outline-offset:-7px}
+.foil{background:linear-gradient(170deg,#eef3dc,#b9cb98 35%,#7fae9c 65%,#d9e6c5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3cqh}
+.mono{width:44cqw;height:auto}
+.cv .t{font-family:var(--serif);font-weight:600;font-size:clamp(28px,15cqw,54px);line-height:1}
+.cv .s{font-family:var(--serif);font-style:italic;font-size:clamp(14px,6.2cqw,22px);color:#b9cba1}
+.seal{position:absolute;right:9cqw;bottom:7cqh;width:12cqw;aspect-ratio:1;border-radius:3px;background:var(--seal);color:#fbe9e3;display:grid;place-items:center;font-family:var(--cjk);font-size:7.4cqw;line-height:1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);transform:rotate(-4deg)}
+.cover .back{background:#123d42}
+.cover .back .page{position:absolute;inset:7px 9px 7px 0;border-radius:3px 0 0 3px}
+
+/* page content bits */
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:2.6cqh}
+.toc li{display:flex;gap:8px;align-items:baseline;font-family:var(--serif);font-size:clamp(16px,7.4cqw,24px)}
+.toc li::after{content:"";order:2;flex:1;border-bottom:1px dotted #b8b2a3;translate:0 -4px}
+.toc b{order:3;font-weight:500;color:var(--ink2)}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(15px,6.6cqw,22px);line-height:1.3;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:1.6cqw}
+.chip{padding:.35em .7em;border-radius:999px;background:#e6eee6;color:#1d4b4b;font-weight:600;font-size:clamp(13px,4.8cqw,16px);will-change:transform,opacity}
+.chip.x{background:none;color:#a7a39a;text-decoration:line-through;box-shadow:inset 0 0 0 1px #d8d3c6}
+.hw{font-family:var(--serif);font-weight:600;font-size:clamp(34px,17cqw,62px);line-height:.9}
+.pos{font-family:var(--serif);font-style:italic;color:var(--teal);font-size:clamp(15px,6cqw,20px)}
+.defs{margin:0;padding:0 0 0 1.2em;display:grid;gap:1.4cqh}
+.defs li::marker{font-family:var(--serif);font-weight:600;color:var(--teal)}
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqh 2cqw;flex:1;align-content:center}
+.tr div{text-align:center;padding:1.4cqh 0;border-radius:8px;background:#f2efe6}
+.tr b{display:block;font-family:var(--serif),var(--cjk);font-weight:600;font-size:clamp(18px,8.4cqw,30px);line-height:1.15}
+.tr span{display:block;font-size:13px;color:var(--ink2)}
+.card{flex:1;max-height:44cqh;border-radius:12px;background:linear-gradient(150deg,#2a6a6a,#174448);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqh;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.card b{font-family:var(--serif);font-size:clamp(32px,16cqw,56px);font-weight:600;line-height:1}
+.card span{font-size:13px;opacity:.8}
+.games{display:flex;flex-wrap:wrap;gap:1.2cqh 1.6cqw}
+.games span{font-size:13px;font-weight:600;padding:.3em .7em;border-radius:6px;background:#efebe1;color:var(--ink2)}
+.games span.on{background:var(--ink);color:var(--paper)}
+.grid{position:relative;aspect-ratio:1;width:100%;max-width:100%;background:#f7f1e3;border-radius:6px;box-shadow:inset 0 0 0 1px #e2d6bc}
+.grid svg{position:absolute;inset:0;width:100%;height:100%}
+.stars{display:flex;justify-content:center;gap:2cqw;font-size:clamp(18px,8cqw,28px);color:#d8d1c0;line-height:1}
+.stars i{font-style:normal;transition:color .4s,transform .4s}
+.stars i.on{color:#c79a2e;transform:scale(1.12)}
+.topics{list-style:none;margin:0;padding:0;display:grid;gap:1.2cqh}
+.topics li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e6e1d4;padding-bottom:1cqh;font-weight:600}
+.topics li span{color:var(--ink2);font-weight:500;font-size:13px;white-space:nowrap}
+.keep{list-style:none;margin:0;padding:0;display:grid;gap:2cqh}
+.keep li{display:grid;grid-template-columns:auto 1fr;gap:3cqw;align-items:start}
+.keep svg{width:clamp(18px,8cqw,26px);height:auto;color:var(--teal)}
+.keep b{display:block}
+.keep span{font-size:13px;color:var(--ink2);line-height:1.35}
+.fin{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:3cqw;font-family:var(--serif);font-style:italic;color:var(--ink2)}
+
+@media(max-width:899px){
+  .hero{height:480vh}
+  .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) auto;align-items:stretch;padding:64px 16px 18px;gap:6px}
+  .stage{order:-1}
+  .copy{align-self:end}
+  .hero h1{font-size:clamp(32px,8.6vw,44px);margin-bottom:12px}
+  .kicker{font-size:18px;margin-bottom:6px}
+  .hero .lede{font-size:16px;margin-bottom:18px}
+  .hint{display:none}
+  .chapters{padding-left:18px}
+  .chapters li{display:none;padding:4px 0}
+  .chapters li.on{display:block}
+  .chapters h2{font-size:28px}
+  .chapters .cta{margin-top:14px}
+  .intro .ghost{display:none}
+}
+@media(max-width:899px) and (max-height:700px){.hero .lede{display:none}}
+
+/* ============ LANGUAGES ============ */
+.langs{background:var(--paper);color:var(--ink)}
+.langs .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
+.langs .lede{color:var(--ink2);margin-top:20px}
+.langs .lede+.lede{margin-top:14px}
+.natives{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.natives li{font-family:var(--serif),var(--cjk);font-weight:600;font-size:clamp(28px,3.6vw,50px);line-height:1.25;color:var(--ink)}
+.natives li:nth-child(3n+2){color:var(--teal)}
+.natives li span{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink2);line-height:1;margin-top:2px}
+@media(max-width:820px){.langs .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ CALLIGRAPHY ============ */
+.callig{position:relative;height:380vh;background:linear-gradient(var(--paper),var(--paper2) 20%,var(--paper2))}
+.callig .pin{grid-template-columns:minmax(0,6fr) minmax(0,5fr);color:var(--ink);background:none;padding-top:80px}
+.callig .lede{color:var(--ink2);margin:20px 0 28px}
+.sheet{position:relative;justify-self:center;width:min(100%,78svh,620px);aspect-ratio:1;background:
+  radial-gradient(90% 90% at 40% 30%,#fffdf6,#f5ecd8);border-radius:6px;box-shadow:0 30px 60px -30px rgba(60,48,20,.45),0 0 0 1px #e6dabd;order:-1}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-radial-gradient(circle at 20% 30%,rgba(120,100,60,.035) 0 1px,transparent 1px 4px);pointer-events:none}
+.sheet svg{position:absolute;inset:4%;width:92%;height:92%}
+.sheet .lbl{position:absolute;left:0;right:0;bottom:-48px;text-align:center;font-family:var(--serif);font-size:22px;color:var(--ink2)}
+.sheet .lbl b{font-family:var(--cjk);font-weight:400;color:var(--ink)}
+.chars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:440px}
+.chars li{border-radius:10px;padding:14px 10px 12px;text-align:center;background:#fffdf7;box-shadow:inset 0 0 0 1px #e4dac2;transition:box-shadow .3s,background .3s}
+.chars li.on:not(.done){box-shadow:inset 0 0 0 2px var(--seal)}
+.chars b{display:block;font-family:var(--cjk);font-weight:400;font-size:44px;line-height:1.1;color:#cfc4ab;transition:color .4s}
+.chars li.done b,.chars li.on b{color:var(--ink)}
+.chars span{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.callig .stars{justify-content:flex-start;gap:8px;font-size:30px;margin-top:22px}
+.callig .note{font-size:13px;color:var(--ink2);margin-top:20px}
+@media(max-width:899px){
+  .callig{height:340vh}
+  .callig .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;padding:72px 16px 18px;gap:52px}
+  .sheet{width:min(100%,36svh)}
+  .callig .stars{display:none}
+  .callig .lede{margin:10px 0 16px;font-size:16px}
+  .callig h2{font-size:32px}
+  .chars b{font-size:34px}
+  .callig .note{display:none}
+}
+@media(max-width:899px) and (max-height:760px){.callig .lede{display:none}}
+
+/* ============ PRACTICE ============ */
+.practice .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,96px);align-items:center}
+.practice .lede{margin-top:20px}
+.gl{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid rgba(217,227,204,.16)}
+.gl li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid rgba(217,227,204,.16);align-items:baseline}
+.gl h3{font-size:clamp(26px,2.6vw,34px);color:var(--mist)}
+.gl p{color:var(--soft)}
+.phone{border-radius:30px;padding:10px;background:linear-gradient(160deg,#2b5a5e,#0b2224);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.1);max-width:340px;justify-self:center}
+.phone img{border-radius:22px;width:100%}
+@media(max-width:820px){.practice .wrap{grid-template-columns:minmax(0,1fr)}.gl li{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ SCREENS ============ */
+.screens{background:var(--deep2)}
+.screens .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(217,227,204,.35);background:none;color:var(--mist);font-size:20px;cursor:pointer}
+.arrows button:hover{border-color:var(--sage)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.rail figure{flex:none;width:min(260px,64vw);margin:0;scroll-snap-align:start}
+.rail img{border-radius:18px;box-shadow:0 24px 40px -24px rgba(0,0,0,.8)}
+.rail figcaption{margin-top:12px;color:var(--soft);font-size:15px}
+
+/* ============ DICTIONARY OF FEATURES ============ */
+.lexicon{background:var(--paper);color:var(--ink)}
+.lexicon h2{max-width:14em}
+.lexicon .lede{color:var(--ink2);margin-top:18px}
+.dict{margin:48px 0 0;columns:2 320px;column-gap:clamp(32px,6vw,80px);column-rule:1px solid #e2dccd}
+.dict div{break-inside:avoid;padding:0 0 26px}
+.dict dt{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1}
+.dict dt i{font-weight:500;color:var(--teal);font-size:20px;margin-left:8px}
+.dict dd{margin:6px 0 0;color:var(--ink2)}
+
+/* ============ PRIVACY ============ */
+.privacy{background:var(--deep)}
+.privacy .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.privacy h2{font-size:clamp(38px,5.4vw,68px)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.facts b{display:block;font-family:var(--serif);font-size:28px;font-weight:600;color:var(--mist);line-height:1.1;margin-bottom:6px}
+.facts span{color:var(--soft)}
+.privacy a{color:var(--sage)}
+@media(max-width:820px){.privacy .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* ============ FAQ ============ */
+.faq{background:var(--deep2)}
+.faq .wrap{max-width:880px}
+.faq details{border-bottom:1px solid rgba(217,227,204,.16)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;min-height:44px;font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);font-weight:600;color:var(--mist)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:400;font-size:28px;color:var(--sage);transition:transform .3s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--soft);max-width:44em}
+.faq h2{margin-bottom:28px}
+
+/* ============ CLOSING + FOOTER ============ */
+.close{text-align:center;background:radial-gradient(80% 120% at 50% 100%,var(--deep3),var(--deep))}
+.close img{width:96px;height:96px;border-radius:24px;margin:0 auto 28px;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.close h2{max-width:13em;margin:0 auto}
+.close .lede{margin:18px auto 32px}
+.close .cta{justify-content:center}
+footer{padding:36px var(--pad) calc(36px + env(safe-area-inset-bottom,0px));background:#081c1e;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{color:var(--soft)}
+footer a:hover{color:var(--cream)}
+footer .credit{flex-basis:100%;font-size:13px;opacity:.8}
+
+/* reduced motion: no pinning, show the book open */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero,.callig{height:auto}
+  .pin{position:relative;height:auto;min-height:100svh}
+  .chapters li{opacity:1;display:block}
+  .chapters p{grid-template-rows:1fr;margin-top:8px}
+  .chapters .end{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="WordBank home"><img src="img/icon-192.png" alt="" width="34" height="34">WordBank</a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#languages">Languages</a></li>
+      <li><a href="#calligraphy">Calligraphy</a></li>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <a class="play" href="https://play.google.com/store/apps/details?id=com.smartspherical.wordbank&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dnav" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e8e7e" d="M3.6 2.2 13.4 12l-9.8 9.8a1.5 1.5 0 0 1-.6-1.2V3.4c0-.5.2-.9.6-1.2z"/><path fill="#3d8c86" d="m16.8 8.6-3.4 3.4-9.8-9.8c.4-.3 1-.3 1.5 0z"/><path fill="#c9432f" d="m16.8 15.4-11.7 6.4c-.5.3-1.1.3-1.5 0l9.8-9.8z"/><path fill="#b5c79a" d="m20.2 10.7-3.4-2.1L13.4 12l3.4 3.4 3.4-2.1c1-.6 1-2 0-2.6z"/></svg><span>Get the app</span></a>
+</header>
+
+<main id="main">
+<!-- ================= HERO: the book ================= -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="pin">
+    <div class="copy">
+      <div class="intro" id="intro">
+        <p class="kicker">WordBank for Android</p>
+        <h1 id="h1">A vocabulary builder for eleven languages</h1>
+        <p class="lede">Save words from anything you read or hear. WordBank looks them up, translates them, and brings them back in games just before you'd forget them.</p>
+        <div class="cta">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.smartspherical.wordbank&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e8e7e" d="M3.6 2.2 13.4 12l-9.8 9.8a1.5 1.5 0 0 1-.6-1.2V3.4c0-.5.2-.9.6-1.2z"/><path fill="#3d8c86" d="m16.8 8.6-3.4 3.4-9.8-9.8c.4-.3 1-.3 1.5 0z"/><path fill="#c9432f" d="m16.8 15.4-11.7 6.4c-.5.3-1.1.3-1.5 0l9.8-9.8z"/><path fill="#b5c79a" d="m20.2 10.7-3.4-2.1L13.4 12l3.4 3.4 3.4-2.1c1-.6 1-2 0-2.6z"/></svg><span><small>Free on</small>Google Play</span></a>
+          <a class="ghost" href="#languages">See the languages</a>
+        </div>
+        <p class="hint"><i></i>Scroll to open the book</p>
+      </div>
+
+      <ol class="chapters" id="chapters" aria-label="What WordBank does">
+        <li data-k="1"><h2>Collect words from anything</h2><p><span>Type, dictate, paste a whole page or photograph a sign. Words arrive as chips you can review, duplicates are flagged, and each one is saved before it's looked up, so nothing gets lost.</span></p></li>
+        <li data-k="2"><h2>Definitions in your languages</h2><p><span>Every word gets its definitions and examples. One tap shows them in any of your languages of interest, and saves the translation as a word of its own.</span></p></li>
+        <li data-k="3"><h2>Practise until it sticks</h2><p><span>Flashcards, Quiz, Spelling, Match and Calligraphy all feed one spaced-review schedule that tracks your daily streak. Trace words with a brush, and watch Chinese characters write themselves stroke by stroke.</span></p></li>
+        <li data-k="4"><h2>Kept on your phone</h2><p><span>No account and no servers holding your words. Arrange them in groups, send a group to a friend as a file, and back up everything to a single file.</span></p></li>
+        <li class="end" style="opacity:1;display:block"><div class="cta end"><a class="play" href="https://play.google.com/store/apps/details?id=com.smartspherical.wordbank&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbook" rel="noopener" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e8e7e" d="M3.6 2.2 13.4 12l-9.8 9.8a1.5 1.5 0 0 1-.6-1.2V3.4c0-.5.2-.9.6-1.2z"/><path fill="#3d8c86" d="m16.8 8.6-3.4 3.4-9.8-9.8c.4-.3 1-.3 1.5 0z"/><path fill="#c9432f" d="m16.8 15.4-11.7 6.4c-.5.3-1.1.3-1.5 0l9.8-9.8z"/><path fill="#b5c79a" d="m20.2 10.7-3.4-2.1L13.4 12l3.4 3.4 3.4-2.1c1-.6 1-2 0-2.6z"/></svg><span><small>Start your book on</small>Google Play</span></a></div></li>
+      </ol>
+    </div>
+
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="lamp" id="lamp"></div>
+      <div class="glyphs" id="glyphs"></div>
+      <div class="floor" id="floor"></div>
+
+      <div class="book" id="book">
+        <div class="board"></div>
+
+        <!-- last right-hand page, lies on the back board -->
+        <div class="base"><div class="face page"><div class="pi">
+          <p class="pk">Chapter four</p>
+          <p class="ph">Kept</p>
+          <ul class="keep">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><div><b>On your phone</b><span class="fine">No account. We can't see your words.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h7l2 2h7v10H4z"/></svg><div><b>In groups</b><span class="fine">Send a group to a friend as a file.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></svg><div><b>Backed up</b><span class="fine">Everything in one file, restored on a new phone.</span></div></li>
+          </ul>
+          <div class="fin"><span class="rule" style="flex:1"></span>fin<span class="rule" style="flex:1"></span></div>
+          </div><span class="pn">8</span></div></div>
+
+        <!-- leaf 3: right = Write (calligraphy), back = Topics -->
+        <div class="leaf" data-i="3">
+          <div class="face page front"><div class="pi">
+            <p class="pk">Calligraphy</p>
+            <p class="ph">Write</p>
+            <div class="grid"><svg viewBox="0 0 1024 1024" id="bookHanzi"></svg></div>
+            <div class="stars" id="bookStars"><i>★</i><i>★</i><i>★</i></div>
+          </div><span class="pn">6</span></div>
+          <div class="face page back"><div class="pi">
+            <p class="pk">Chapter four</p>
+            <p class="ph">Topics</p>
+            <ul class="topics">
+              <li>Travel<span>words &amp; phrases</span></li>
+              <li>Food</li>
+              <li>Meeting people</li>
+              <li>Emergencies</li>
+              <li class="fine">and ten more</li>
+            </ul>
+            <p class="quote fine">¿Dónde está la estación?</p>
+          </div><span class="pn">7</span></div>
+        </div>
+
+        <!-- leaf 2: right = translations, back = Practise -->
+        <div class="leaf" data-i="2">
+          <div class="face page front"><div class="pi">
+            <p class="pk">In your languages</p>
+            <div class="tr">
+              <div><b>agua</b><span>Spanish</span></div>
+              <div><b>eau</b><span>French</span></div>
+              <div><b>Wasser</b><span>German</span></div>
+              <div><b>水</b><span>Chinese</span></div>
+              <div><b>みず</b><span>Japanese</span></div>
+              <div><b>물</b><span>Korean</span></div>
+              <div><b>вода</b><span>Russian</span></div>
+              <div><b>ماء</b><span>Arabic</span></div>
+              <div><b>पानी</b><span>Hindi</span></div>
+            </div>
+          </div><span class="pn">4</span></div>
+          <div class="face page back"><div class="pi">
+            <p class="pk">Chapter three</p>
+            <p class="ph">Practise</p>
+            <div class="card"><b>agua</b><span>Tap to turn over</span></div>
+            <div class="games"><span class="on">Flashcards</span><span>Quiz</span><span>Spelling</span><span>Match</span><span>Calligraphy</span></div>
+          </div><span class="pn">5</span></div>
+        </div>
+
+        <!-- leaf 1: right = Collect, back = Define -->
+        <div class="leaf" data-i="1">
+          <div class="face page front"><div class="pi">
+            <p class="pk">Chapter one</p>
+            <p class="ph">Collect</p>
+            <p class="quote">“Je prends le train de sept heures pour Lyon.”</p>
+            <div class="chips" id="chips">
+              <span class="chip">prends</span><span class="chip x">le</span><span class="chip">train</span><span class="chip x">de</span><span class="chip">sept</span><span class="chip">heures</span><span class="chip">Lyon</span>
+            </div>
+            <p class="fine" style="font-size:13px;color:var(--ink2);margin-top:auto">Type, dictate, paste or photograph.</p>
+          </div><span class="pn">2</span></div>
+          <div class="face page back"><div class="pi">
+            <p class="pk">Chapter two</p>
+            <p class="hw">water</p>
+            <p class="pos">noun</p>
+            <ol class="defs">
+              <li>The clear liquid that falls as rain and fills rivers, lakes and seas.</li>
+              <li class="fine">A sea, lake or river, or the area of it near the shore.</li>
+            </ol>
+            <p class="fine" style="font-size:13px;color:var(--ink2);margin-top:auto">English · from a dictionary</p>
+          </div><span class="pn">3</span></div>
+        </div>
+
+        <!-- leaf 0: the cover; back = contents -->
+        <div class="cover leaf" data-i="0">
+          <div class="face front"><div class="cv">
+            <svg class="mono" viewBox="0 0 120 80" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#eef3dc"/><stop offset=".45" stop-color="#b9cb98"/><stop offset="1" stop-color="#6fa596"/></linearGradient></defs><g fill="url(#fg)"><rect x="4" y="4" width="5" height="72"/><rect x="111" y="4" width="5" height="72"/><path d="M14 4h12l14 50 13-40c2-6 12-6 14 0l13 40 14-50h12L90 76H80L60 22 40 76H30z"/></g></svg>
+            <p class="t foil">WordBank</p>
+            <p class="s">Words in eleven languages</p>
+          </div><span class="seal">词</span></div>
+          <div class="face back"><div class="page"><div class="pi">
+            <p class="pk">Contents</p>
+            <p class="ph">Your book of words</p>
+            <ol class="toc">
+              <li>Collect<b>2</b></li>
+              <li>Define<b>3</b></li>
+              <li>Practise<b>5</b></li>
+              <li>Write<b>6</b></li>
+              <li>Keep<b>8</b></li>
+            </ol>
+            <p class="fine" style="font-size:13px;color:var(--ink2);margin-top:auto">Every word you save is a page of your own.</p>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LANGUAGES ================= -->
+<section class="band langs" id="languages" aria-labelledby="lang-h">
+  <div class="wrap">
+    <div>
+      <h2 id="lang-h">Look up words in eleven languages</h2>
+      <p class="lede">WordBank detects the language of each word for you, or lets you choose. Definitions appear in your main language, and every word page has a button for each of your languages of interest that switches the word, its definitions and its examples.</p>
+      <p class="lede">The app itself speaks all eleven too, including right-to-left Arabic.</p>
+    </div>
+    <ul class="natives" lang="mul">
+      <li lang="en">English<span>English</span></li>
+      <li lang="zh-Hans">简体中文<span>Simplified Chinese</span></li>
+      <li lang="zh-Hant">繁體中文<span>Traditional Chinese</span></li>
+      <li lang="es">Español<span>Spanish</span></li>
+      <li lang="fr">Français<span>French</span></li>
+      <li lang="de">Deutsch<span>German</span></li>
+      <li lang="ja">日本語<span>Japanese</span></li>
+      <li lang="ko">한국어<span>Korean</span></li>
+      <li lang="ru">Русский<span>Russian</span></li>
+      <li lang="ar" dir="rtl">العربية<span dir="ltr">Arabic</span></li>
+      <li lang="hi">हिन्दी<span>Hindi</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CALLIGRAPHY ================= -->
+<section class="callig" id="calligraphy" aria-labelledby="cal-h">
+  <div class="pin">
+    <div class="sheet" aria-hidden="true">
+      <svg viewBox="0 0 1024 1024" id="sheet">
+        <g stroke="#d9a79b" stroke-width="3" stroke-dasharray="14 12" fill="none" opacity=".8"><path d="M0 512H1024M512 0V1024M0 0 1024 1024M1024 0 0 1024"/></g>
+        <rect x="2" y="2" width="1020" height="1020" fill="none" stroke="#d9a79b" stroke-width="5"/>
+      </svg>
+      <p class="lbl" id="lbl"><b>字</b> zì · character, word</p>
+    </div>
+    <div>
+      <h2 id="cal-h">Calligraphy practice, stroke by stroke</h2>
+      <p class="lede">Trace each word with a brush and earn up to three stars. Chinese characters animate their stroke order, so you learn a character the way it's written, not just the way it looks.</p>
+      <ol class="chars" id="chars">
+        <li><b lang="zh">字</b><span>zì, character</span></li>
+        <li><b lang="zh">学</b><span>xué, to learn</span></li>
+        <li><b lang="zh">言</b><span>yán, speech</span></li>
+      </ol>
+      <div class="stars" id="calStars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
+      <p class="note">Stroke shapes from Make Me a Hanzi, the open data the app's own stroke-order animations use.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="band practice" id="practice" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div>
+      <h2 id="pr-h">Five games, one review schedule</h2>
+      <p class="lede">Every game feeds the same spaced-repetition schedule, so a word you missed in Quiz comes back sooner, and one you know well waits longer. A calm, original ambient track plays while you practise, and stays quiet if you're already listening to something.</p>
+      <ul class="gl">
+        <li><h3>Flashcards</h3><p>See the word, recall the meaning, turn it over.</p></li>
+        <li><h3>Quiz</h3><p>Pick the right meaning from a few close choices.</p></li>
+        <li><h3>Spelling</h3><p>Hear or read the meaning, then type the word.</p></li>
+        <li><h3>Match</h3><p>Pair words with their meanings against the clock.</p></li>
+        <li><h3>Calligraphy</h3><p>Trace the word with a brush for up to three stars.</p></li>
+      </ul>
+    </div>
+    <div class="phone"><img src="img/04-flashcards.jpg" width="540" height="960" loading="lazy" decoding="async" alt="WordBank Flashcards game on an Android phone, showing a word to recall"></div>
+  </div>
+</section>
+
+<!-- ================= SCREENS ================= -->
+<section class="band screens" id="screens" aria-labelledby="sc-h">
+  <div class="wrap">
+    <div class="top">
+      <h2 id="sc-h">Inside the app</h2>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous screenshot">←</button><button type="button" id="next" aria-label="Next screenshot">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="App screenshots">
+      <figure><img src="img/01-add-words.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Adding several words at once as chips in WordBank"><figcaption>Add words in batches</figcaption></figure>
+      <figure><img src="img/03-definitions.jpg" width="540" height="960" loading="lazy" decoding="async" alt="A word's definitions in WordBank"><figcaption>Definitions, looked up for you</figcaption></figure>
+      <figure><img src="img/05-right-language.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Switching a word's definitions to another language"><figcaption>Switch to any of your languages</figcaption></figure>
+      <figure><img src="img/02-topics.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Ready-made topics of words and phrases in WordBank"><figcaption>Start from a topic</figcaption></figure>
+      <figure><img src="img/04-flashcards.jpg" width="540" height="960" loading="lazy" decoding="async" alt="WordBank Flashcards game"><figcaption>Practise with flashcards</figcaption></figure>
+      <figure><img src="img/06-calligraphy.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Tracing the Spanish word gato in WordBank's Calligraphy game"><figcaption>Trace words in Calligraphy</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES AS A DICTIONARY ================= -->
+<section class="band lexicon" id="features" aria-labelledby="ft-h">
+  <div class="wrap">
+    <h2 id="ft-h">Everything it does, defined</h2>
+    <p class="lede">Made for the way you actually meet new words: in a book, on a sign, in a conversation.</p>
+    <dl class="dict">
+      <div><dt>paste<i>verb</i></dt><dd>Paste a sentence or a whole page and review the words as chips first, with duplicates flagged. Turn on Skip function words to leave out words like “the” and “of”.</dd></div>
+      <div><dt>scan<i>verb</i></dt><dd>Photograph a page or a sign, or pick a photo from your gallery, then choose which words to keep. The text is read on your phone.</dd></div>
+      <div><dt>dictate<i>verb</i></dt><dd>Speak words or sentences instead of typing, using your phone's voice input.</dd></div>
+      <div><dt>topic<i>noun</i></dt><dd>Fourteen ready-made topics, from travel and food to meeting people and emergencies, each with useful words and phrases in every language, added with one tap.</dd></div>
+      <div><dt>sentence<i>noun</i></dt><dd>Store whole sentences as well as words, and translate them into your languages of interest.</dd></div>
+      <div><dt>translate<i>verb</i></dt><dd>Switch a word, its definitions and its examples into another language. One tap saves the translation as a word of its own, in the same groups.</dd></div>
+      <div><dt>group<i>noun</i></dt><dd>Sort, search and filter by language, arrange words into groups, and send a group to a friend as a file that opens in their copy of WordBank.</dd></div>
+      <div><dt>gesture<i>noun</i></dt><dd>Swipe between tabs, pull down on the Library to search, swipe a word page down to close it, and pull up on it to practise writing.</dd></div>
+      <div><dt>tour<i>noun</i></dt><dd>A short tutorial runs after you install, and is always there in Settings.</dd></div>
+      <div><dt>backup<i>noun</i></dt><dd>Save everything to one file, then restore it from Settings or from the first-launch screen on a new phone.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= PRIVACY ================= -->
+<section class="band privacy" id="privacy" aria-labelledby="pv-h">
+  <div class="wrap">
+    <h2 id="pv-h">Your words stay on your phone</h2>
+    <ul class="facts">
+      <li><b>No account</b><span>There's nothing to sign up for. Open the app and start adding words.</span></li>
+      <li><b>No servers of ours</b><span>Your words, groups and progress are stored on your device. When a word is looked up, only the word is sent to a dictionary service.</span></li>
+      <li><b>Yours to move</b><span>Back up to a file whenever you like. Read the <a href="https://smartspherical.github.io/WordBank-Privacy-Policy/">privacy policy</a> for the details.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="band faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Questions</h2>
+    <details><summary>Is WordBank free?</summary><p>Yes. WordBank is free to download from Google Play and shows ads. An in-app purchase removes the ads.</p></details>
+    <details><summary>Which languages does WordBank support?</summary><p>English, Simplified Chinese, Traditional Chinese, Spanish, French, German, Japanese, Korean, Russian, Arabic and Hindi. The language of each word is detected automatically, and the app itself is available in all eleven, including right-to-left Arabic.</p></details>
+    <details><summary>How does WordBank help me remember words?</summary><p>Five games, Flashcards, Quiz, Spelling, Match and Calligraphy, all feed one spaced-review schedule, which brings each word back when you're due to see it again and tracks your daily streak.</p></details>
+    <details><summary>Can I practise writing Chinese characters?</summary><p>Yes. The Calligraphy game lets you trace words with a brush and earn up to three stars, and Chinese characters show their stroke order as an animation.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. There are no accounts. Your words are stored on your phone, and you can back everything up to a file and restore it on a new phone.</p></details>
+    <details><summary>Does WordBank work without a connection?</summary><p>Words are saved before they're looked up, so a lost connection can't lose them. Definitions, and sentences while you're offline, are translated on your phone once the language files have downloaded.</p></details>
+    <details><summary>Which phones can run WordBank?</summary><p>Any Android phone or tablet running Android 8.0 or later.</p></details>
+  </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="band close" aria-labelledby="cl-h">
+  <img src="img/icon-192.png" width="96" height="96" alt="WordBank app icon" loading="lazy">
+  <h2 id="cl-h">Start your own book of words</h2>
+  <p class="lede">Free on Google Play, for Android 8.0 and later.</p>
+  <div class="cta"><a class="play" href="https://play.google.com/store/apps/details?id=com.smartspherical.wordbank&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e8e7e" d="M3.6 2.2 13.4 12l-9.8 9.8a1.5 1.5 0 0 1-.6-1.2V3.4c0-.5.2-.9.6-1.2z"/><path fill="#3d8c86" d="m16.8 8.6-3.4 3.4-9.8-9.8c.4-.3 1-.3 1.5 0z"/><path fill="#c9432f" d="m16.8 15.4-11.7 6.4c-.5.3-1.1.3-1.5 0l9.8-9.8z"/><path fill="#b5c79a" d="m20.2 10.7-3.4-2.1L13.4 12l3.4 3.4 3.4-2.1c1-.6 1-2 0-2.6z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 SmartSphere. WordBank for Android.</p>
+    <ul>
+      <li><a href="https://smartspherical.github.io/WordBank-Privacy-Policy/">Privacy policy</a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.smartspherical.wordbank">Google Play</a></li>
+      <li><a href="https://github.com/SmartSpherical">GitHub</a></li>
+    </ul>
+    <p class="credit">Stroke data: <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, copyright Arphic Technology and Shaunak Kishore, <a href="ARPHICPL.TXT">Arphic Public License</a>. Google Play is a trademark of Google LLC.</p>
+  </div>
+</footer>
+
+<script src="strokes.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+
+/* ---------- nav ---------- */
+const nav=$('#nav');
+const navState=()=>nav.classList.toggle('solid',scrollY>40);
+
+/* ---------- hanzi writer (stroke outlines clipped, medians revealed) ---------- */
+let uid=0;
+function makeHanzi(svg,ch,ink){
+  const d=window.HANZI&&window.HANZI[ch]; if(!d) return null;
+  const g=document.createElementNS(NS,'g');
+  g.setAttribute('transform','translate(0,900) scale(1,-1)');
+  const defs=document.createElementNS(NS,'defs'); g.appendChild(defs);
+  const strokes=d.s.map((outline,k)=>{
+    const id='hz'+(uid++);
+    const cp=document.createElementNS(NS,'clipPath'); cp.id=id;
+    const op=document.createElementNS(NS,'path'); op.setAttribute('d',outline); cp.appendChild(op); defs.appendChild(cp);
+    const ghost=document.createElementNS(NS,'path'); ghost.setAttribute('d',outline); ghost.setAttribute('fill','rgba(120,105,80,.12)'); g.appendChild(ghost);
+    const m=d.m[k]; const md='M'+m.map(p=>p.join(' ')).join(' L');
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',md); p.setAttribute('fill','none'); p.setAttribute('stroke',ink);
+    p.setAttribute('stroke-width','200'); p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-linejoin','round');
+    p.setAttribute('clip-path','url(#'+id+')');
+    g.appendChild(p);
+    return {p,len:0};
+  });
+  const tip=document.createElementNS(NS,'circle'); tip.setAttribute('r','34'); tip.setAttribute('fill',ink); tip.style.opacity=0; g.appendChild(tip);
+  svg.appendChild(g);
+  strokes.forEach(s=>{s.len=s.p.getTotalLength()+200; s.p.style.strokeDasharray=s.len+' '+(s.len+10); s.p.style.strokeDashoffset=s.len});
+  return {g,strokes,tip,n:strokes.length};
+}
+function drawHanzi(h,f){
+  if(!h) return;
+  let active=null;
+  h.strokes.forEach((s,k)=>{
+    const t=clamp(f*h.n-k);
+    s.p.style.strokeDashoffset=s.len*(1-t);
+    s.p.style.visibility=t>0?'visible':'hidden';
+    if(t>0&&t<1) active={s,t};
+  });
+  if(active){
+    const L=active.s.len-200, pt=active.s.p.getPointAtLength(Math.min(L,active.t*active.s.len));
+    h.tip.setAttribute('cx',pt.x); h.tip.setAttribute('cy',pt.y); h.tip.style.opacity=.9;
+  } else h.tip.style.opacity=0;
+}
+
+/* ---------- hero book ---------- */
+const hero=$('#top'), stage=$('#stage'), book=$('#book'), lamp=$('#lamp'), floor=$('#floor');
+const leaves=[0,1,2,3].map(i=>$('.leaf[data-i="'+i+'"]'));
+const intro=$('#intro'), chapters=$('#chapters'), items=$$('#chapters li[data-k]');
+const chips=$$('#chips .chip');
+const bookHz=makeHanzi($('#bookHanzi'),'水','#132225');
+const bookStars=$$('#bookStars i');
+const turns=[[.05,.2],[.31,.45],[.54,.68],[.76,.9]];
+const marks=[.17,.4,.62,.84];
+let W=300;
+
+/* drifting words behind the book */
+const words=['water','agua','eau','Wasser','水','みず','물','вода','ماء','पानी','livre','Buch','本','책','книга','كتاب','पुस्तक','libro','word','palabra','mot','Wort','字','단어','слово','كلمة','शब्द'];
+const gl=$('#glyphs');
+const drift=words.map((w,i)=>{
+  const s=document.createElement('span'); s.textContent=w;
+  const x=(i*37%100), y=(i*53%100), size=18+(i*29%54), sp=.3+(i*17%10)/10;
+  s.style.left=x+'%'; s.style.top=y+'%'; s.style.fontSize=size+'px';
+  gl.appendChild(s); return {s,sp};
+});
+
+function size(){
+  const r=stage.getBoundingClientRect();
+  W=Math.max(120,Math.min(r.width/2.12,r.height*.84/1.38,420));
+  book.style.setProperty('--W',W+'px'); floor.style.setProperty('--W',W+'px');
+}
+
+function renderHero(p){
+  const t=turns.map(([a,b])=>ease(seg(p,a,b)));
+  const open=t[0];
+  const lift=Math.sin(Math.PI*seg(p,.0,.2));
+  const tilt=lerp(32,9,open), rz=lerp(-7,0,open), sc=lerp(.86,1,open);
+  const x=lerp(-.5,0,open)*W;
+  book.style.transform=`translateX(${x}px) translateY(${-lift*W*.06}px) rotateX(${tilt}deg) rotateZ(${rz}deg) scale(${sc})`;
+  floor.style.opacity=lerp(.7,1,open);
+  lamp.style.opacity=lerp(.35,1,open);
+  leaves.forEach((l,i)=>{
+    const a=t[i], bend=Math.sin(Math.PI*a);
+    const z=lerp((5-i)*1.2,(i+1)*1.2,a)+bend*W*.05;
+    l.style.transform=`translateZ(${z}px) rotateY(${-180*a}deg)`;
+    l.style.setProperty('--s',(bend*.9).toFixed(3));
+  });
+  /* chips fly in after the cover opens */
+  const c=seg(p,.16,.3);
+  chips.forEach((el,i)=>{
+    const k=clamp(c*1.7-i*.11);
+    const e=1-(1-k)**3;
+    el.style.opacity=k;
+    el.style.transform=`translateY(${(1-e)*18}px) scale(${lerp(.7,1,e)})`;
+    if(el.classList.contains('x')) el.style.opacity=k*.9;
+  });
+  /* calligraphy on the Write page */
+  const w=seg(p,.68,.86);
+  drawHanzi(bookHz,w);
+  bookStars.forEach((s,i)=>s.classList.toggle('on',w>=.999&&p>.86+i*.012));
+  /* copy */
+  const k=marks.filter(m=>p>=m).length;
+  const showIntro=p<marks[0]*.85;
+  intro.style.opacity=showIntro?1:0; intro.style.transform=showIntro?'none':'translateY(-16px)';
+  intro.style.pointerEvents=showIntro?'auto':'none';
+  intro.inert=!showIntro;
+  chapters.style.opacity=showIntro?0:1; chapters.style.transform=showIntro?'translateY(16px)':'none';
+  chapters.inert=showIntro;
+  items.forEach((li,i)=>li.classList.toggle('on',i===Math.max(0,k-1)));
+  chapters.classList.toggle('done',p>.93);
+  $$('#chapters .end a').forEach(a=>a.tabIndex=p>.93?0:-1);
+  chapters.style.setProperty('--prog',seg(p,marks[0],.95).toFixed(3));
+  drift.forEach(({s,sp})=>s.style.transform=`translate3d(0,${-p*sp*420}px,0)`);
+}
+
+/* chapter titles jump to their page */
+items.forEach((li,i)=>li.querySelector('h2').addEventListener('click',()=>{
+  const total=hero.offsetHeight-innerHeight;
+  scrollTo({top:hero.offsetTop+total*(marks[i]+.04),behavior:reduce?'auto':'smooth'});
+}));
+
+/* ---------- calligraphy section ---------- */
+const cal=$('#calligraphy'), sheet=$('#sheet'), lbl=$('#lbl');
+const calChars=[['字','zì','character, word'],['学','xué','to learn, to study'],['言','yán','speech, words']];
+const calHz=calChars.map(([c])=>makeHanzi(sheet,c,'#1a1a1a'));
+const calItems=$$('#chars li'), calStars=$$('#calStars i');
+let lastC=-1;
+function renderCal(p){
+  const n=calChars.length;
+  const idx=Math.min(n-1,Math.floor(p*n));
+  calHz.forEach((h,i)=>{
+    if(!h) return;
+    const local=clamp(p*n-i);
+    h.g.style.opacity=i===idx?1:0;
+    drawHanzi(h,i<idx?1:clamp(local/.82));
+  });
+  calItems.forEach((li,i)=>{li.classList.toggle('on',i===idx);li.classList.toggle('done',i<idx||(i===idx&&p*n-i>.84))});
+  calStars.forEach((s,i)=>s.classList.toggle('on',i<idx||(i===idx&&p*n-i>.84)));
+  if(idx!==lastC){lastC=idx;const [c,py,gloss]=calChars[idx];lbl.innerHTML='';const b=document.createElement('b');b.textContent=c;lbl.append(b,' '+py+' · '+gloss)}
+}
+
+/* ---------- loop with inertia ---------- */
+const prog=el=>{const total=el.offsetHeight-innerHeight;return total>0?clamp(-el.getBoundingClientRect().top/total):0};
+let hT=0,hC=0,cT=0,cC=0,raf=0;
+function tick(){
+  hC+= (hT-hC)*.11; cC+=(cT-cC)*.14;
+  if(Math.abs(hT-hC)<.0004) hC=hT;
+  if(Math.abs(cT-cC)<.0004) cC=cT;
+  renderHero(hC); renderCal(cC);
+  raf=(hC!==hT||cC!==cT)?requestAnimationFrame(tick):0;
+}
+function onScroll(){
+  navState();
+  hT=prog(hero); cT=prog(cal);
+  if(!raf) raf=requestAnimationFrame(tick);
+}
+
+/* ---------- screenshots rail ---------- */
+const rail=$('#rail');
+const step=d=>rail.scrollBy({left:d*(rail.querySelector('figure').offsetWidth+20),behavior:reduce?'auto':'smooth'});
+$('#prev').addEventListener('click',()=>step(-1));
+$('#next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* ---------- start ---------- */
+size();
+const ro=new ResizeObserver(()=>{size();renderHero(hC)}); ro.observe(stage);
+if(reduce){
+  renderHero(.5); renderCal(.99); navState();
+  addEventListener('scroll',navState,{passive:true});
+}else{
+  hT=hC=prog(hero); cT=cC=prog(cal);
+  renderHero(hC); renderCal(cC); navState();
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+}
+}
+</script>
+</body>
+</html>

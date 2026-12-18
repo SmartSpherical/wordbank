@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smartspherical.github.io/wordbank/sitemap.xml

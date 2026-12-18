@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://smartspherical.github.io/wordbank/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://smartspherical.github.io/wordbank/img/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartspherical.github.io/wordbank/img/01-add-words.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartspherical.github.io/wordbank/img/03-definitions.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartspherical.github.io/wordbank/img/04-flashcards.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartspherical.github.io/wordbank/img/06-calligraphy.jpg</image:loc></image:image>
+  </url>
+</urlset>
