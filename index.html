@@ -161,7 +161,8 @@ p{margin:0}
 @media(max-width:420px){.nav .play span{display:none}.nav .play{padding:6px 12px}}
 
 /* ============ HERO ============ */
-.hero{position:relative;height:540vh;background:radial-gradient(120% 80% at 70% 40%,var(--deep3),var(--deep) 60%)}
+.hero{position:relative;height:540vh;background:var(--deep)}
+.hero .pin{background:radial-gradient(120% 80% at 70% 40%,var(--deep3),var(--deep) 60%)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding:72px var(--pad) 24px;gap:clamp(16px,3vw,48px)}
 .copy{position:relative;z-index:3;display:grid;align-self:center}
 .copy>*{grid-area:1/1}
@@ -188,7 +189,8 @@ p{margin:0}
 
 .stage{position:relative;height:100%;perspective:2400px;perspective-origin:50% 35%;z-index:2}
 .glyphs{position:absolute;inset:0;pointer-events:none;z-index:0}
-.glyphs span{position:absolute;font-family:var(--serif);color:var(--mist);opacity:.07;white-space:nowrap;will-change:transform}
+.glyphs div{position:absolute;inset:0;opacity:.07;will-change:transform}
+.glyphs span{position:absolute;font-family:var(--serif);color:var(--mist);white-space:nowrap}
 .lamp{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(232,240,214,.22),rgba(232,240,214,.06) 45%,transparent 70%);opacity:.35;pointer-events:none}
 .floor{position:absolute;left:50%;top:50%;width:calc(var(--W,300px)*2.3);height:calc(var(--W,300px)*.5);translate:-50% calc(var(--W,300px)*.62);background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none}
 
@@ -198,8 +200,8 @@ p{margin:0}
 .base{transform:translateZ(1px)}
 .face{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;container-type:size;background:var(--paper);color:var(--ink);font-family:var(--sans)}
 .face.back{transform:rotateY(180deg)}
-.face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--s,0);background:linear-gradient(to right,rgba(19,34,37,.4),rgba(19,34,37,.05) 70%)}
-.face.back::after{background:linear-gradient(to left,rgba(19,34,37,.4),rgba(19,34,37,.05) 70%)}
+.shade{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity;background:linear-gradient(to right,rgba(19,34,37,.4),rgba(19,34,37,.05) 70%)}
+.face.back>.shade{background:linear-gradient(to left,rgba(19,34,37,.4),rgba(19,34,37,.05) 70%)}
 .page{border-radius:0 3px 3px 0;background:linear-gradient(to right,#e4dfd2,var(--paper) 9%,var(--paper) 96%,#ece8dd)}
 .back.page{border-radius:3px 0 0 3px;background:linear-gradient(to left,#e4dfd2,var(--paper) 9%,var(--paper) 96%,#ece8dd)}
 .base .page{box-shadow:2px 0 0 #e9e4d8,4px 1px 0 #ddd7c8,6px 2px 0 #d3ccbb}
@@ -278,13 +280,16 @@ p{margin:0}
   .hero .lede{font-size:16px;margin-bottom:18px}
   .hint{display:none}
   .chapters{padding-left:18px}
-  .chapters li{display:none;padding:4px 0}
-  .chapters li.on{display:block}
+  /* chapters share one cell and crossfade, so nothing reflows while scrolling */
+  .chapters{display:grid;align-content:start}
+  .chapters li{grid-area:1/1;padding:4px 0;opacity:0;transition:opacity .25s}
+  .chapters li.end{grid-area:2/1}
+  .chapters p{grid-template-rows:1fr;margin-top:10px;transition:none}
   .chapters h2{font-size:28px}
   .chapters .cta{margin-top:14px}
   .intro .ghost{display:none}
 }
-@media(max-width:899px) and (max-height:700px){.hero .lede{display:none}}
+@media(max-width:899px) and (max-height:600px){.hero .lede{display:none}}
 
 /* ============ LANGUAGES ============ */
 .langs{background:var(--paper);color:var(--ink)}
@@ -325,7 +330,7 @@ p{margin:0}
   .chars b{font-size:34px}
   .callig .note{display:none}
 }
-@media(max-width:899px) and (max-height:760px){.callig .lede{display:none}}
+@media(max-width:899px) and (max-height:760px){.callig .lede{display:none}.callig h2{margin-bottom:18px}}
 
 /* ============ PRACTICE ============ */
 .practice .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,96px);align-items:center}
@@ -398,7 +403,8 @@ footer .credit{flex-basis:100%;font-size:13px;opacity:.8}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .hero,.callig{height:auto}
   .pin{position:relative;height:auto;min-height:100svh}
-  .chapters li{opacity:1;display:block}
+  .chapters{display:block}
+  .chapters li{opacity:1}
   .chapters p{grid-template-rows:1fr;margin-top:8px}
   .chapters .end{opacity:1}
 }
@@ -443,7 +449,7 @@ footer .credit{flex-basis:100%;font-size:13px;opacity:.8}
         <li data-k="2"><h2>Definitions in your languages</h2><p><span>Every word gets its definitions and examples. One tap shows them in any of your languages of interest, and saves the translation as a word of its own.</span></p></li>
         <li data-k="3"><h2>Practise until it sticks</h2><p><span>Flashcards, Quiz, Spelling, Match and Calligraphy all feed one spaced-review schedule that tracks your daily streak. Trace words with a brush, and watch Chinese characters write themselves stroke by stroke.</span></p></li>
         <li data-k="4"><h2>Kept on your phone</h2><p><span>No account and no servers holding your words. Arrange them in groups, send a group to a friend as a file, and back up everything to a single file.</span></p></li>
-        <li class="end" style="opacity:1;display:block"><div class="cta end"><a class="play" href="https://play.google.com/store/apps/details?id=com.smartspherical.wordbank&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbook" rel="noopener" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e8e7e" d="M3.6 2.2 13.4 12l-9.8 9.8a1.5 1.5 0 0 1-.6-1.2V3.4c0-.5.2-.9.6-1.2z"/><path fill="#3d8c86" d="m16.8 8.6-3.4 3.4-9.8-9.8c.4-.3 1-.3 1.5 0z"/><path fill="#c9432f" d="m16.8 15.4-11.7 6.4c-.5.3-1.1.3-1.5 0l9.8-9.8z"/><path fill="#b5c79a" d="m20.2 10.7-3.4-2.1L13.4 12l3.4 3.4 3.4-2.1c1-.6 1-2 0-2.6z"/></svg><span><small>Start your book on</small>Google Play</span></a></div></li>
+        <li class="end" style="opacity:1"><div class="cta end"><a class="play" href="https://play.google.com/store/apps/details?id=com.smartspherical.wordbank&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbook" rel="noopener" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e8e7e" d="M3.6 2.2 13.4 12l-9.8 9.8a1.5 1.5 0 0 1-.6-1.2V3.4c0-.5.2-.9.6-1.2z"/><path fill="#3d8c86" d="m16.8 8.6-3.4 3.4-9.8-9.8c.4-.3 1-.3 1.5 0z"/><path fill="#c9432f" d="m16.8 15.4-11.7 6.4c-.5.3-1.1.3-1.5 0l9.8-9.8z"/><path fill="#b5c79a" d="m20.2 10.7-3.4-2.1L13.4 12l3.4 3.4 3.4-2.1c1-.6 1-2 0-2.6z"/></svg><span><small>Start your book on</small>Google Play</span></a></div></li>
       </ol>
     </div>
 
@@ -479,7 +485,7 @@ footer .credit{flex-basis:100%;font-size:13px;opacity:.8}
             <p class="pk">Chapter four</p>
             <p class="ph">Topics</p>
             <ul class="topics">
-              <li>Travel<span>words &amp; phrases</span></li>
+              <li>Travel<span class="fine">words &amp; phrases</span></li>
               <li>Food</li>
               <li>Meeting people</li>
               <li>Emergencies</li>
@@ -616,10 +622,10 @@ footer .credit{flex-basis:100%;font-size:13px;opacity:.8}
       <h2 id="pr-h">Five games, one review schedule</h2>
       <p class="lede">Every game feeds the same spaced-repetition schedule, so a word you missed in Quiz comes back sooner, and one you know well waits longer. A calm, original ambient track plays while you practise, and stays quiet if you're already listening to something.</p>
       <ul class="gl">
-        <li><h3>Flashcards</h3><p>See the word, recall the meaning, turn it over.</p></li>
-        <li><h3>Quiz</h3><p>Pick the right meaning from a few close choices.</p></li>
-        <li><h3>Spelling</h3><p>Hear or read the meaning, then type the word.</p></li>
-        <li><h3>Match</h3><p>Pair words with their meanings against the clock.</p></li>
+        <li><h3>Flashcards</h3><p>Flip each card and say if you knew it.</p></li>
+        <li><h3>Quiz</h3><p>Pick the right meaning, or the right word.</p></li>
+        <li><h3>Spelling</h3><p>Read the meaning, then type the word.</p></li>
+        <li><h3>Match</h3><p>Pair each word with its meaning.</p></li>
         <li><h3>Calligraphy</h3><p>Trace the word with a brush for up to three stars.</p></li>
       </ul>
     </div>
@@ -757,8 +763,11 @@ function drawHanzi(h,f){
   let active=null;
   h.strokes.forEach((s,k)=>{
     const t=clamp(f*h.n-k);
+    if(t!==s.t){
+    s.t=t;
     s.p.style.strokeDashoffset=s.len*(1-t);
     s.p.style.visibility=t>0?'visible':'hidden';
+    }
     if(t>0&&t<1) active={s,t};
   });
   if(active){
@@ -776,17 +785,20 @@ const bookHz=makeHanzi($('#bookHanzi'),'水','#132225');
 const bookStars=$$('#bookStars i');
 const turns=[[.05,.2],[.31,.45],[.54,.68],[.76,.9]];
 const marks=[.17,.4,.62,.84];
+const endLink=$('#chapters .end a');
 let W=300;
 
 /* drifting words behind the book */
 const words=['water','agua','eau','Wasser','水','みず','물','вода','ماء','पानी','livre','Buch','本','책','книга','كتاب','पुस्तक','libro','word','palabra','mot','Wort','字','단어','слово','كلمة','शब्द'];
 const gl=$('#glyphs');
-const drift=words.map((w,i)=>{
+const drift=[.4,.75,1.1].map(sp=>{const d=document.createElement('div');gl.appendChild(d);return {d,sp}});
+words.forEach((w,i)=>{
   const s=document.createElement('span'); s.textContent=w;
-  const x=(i*37%100), y=(i*53%100), size=18+(i*29%54), sp=.3+(i*17%10)/10;
-  s.style.left=x+'%'; s.style.top=y+'%'; s.style.fontSize=size+'px';
-  gl.appendChild(s); return {s,sp};
+  s.style.cssText=`left:${i*37%100}%;top:${i*53%100}%;font-size:${18+(i*29%54)}px`;
+  drift[i%3].d.appendChild(s);
 });
+/* one fold shadow per page face, so a turn only changes that element's opacity */
+const shades=leaves.map(l=>[...l.querySelectorAll('.face')].map(f=>{const d=document.createElement('div');d.className='shade';f.appendChild(d);return d}));
 
 function size(){
   const r=stage.getBoundingClientRect();
@@ -807,7 +819,7 @@ function renderHero(p){
     const a=t[i], bend=Math.sin(Math.PI*a);
     const z=lerp((5-i)*1.2,(i+1)*1.2,a)+bend*W*.05;
     l.style.transform=`translateZ(${z}px) rotateY(${-180*a}deg)`;
-    l.style.setProperty('--s',(bend*.9).toFixed(3));
+    shades[i].forEach(d=>d.style.opacity=(bend*.9).toFixed(3));
   });
   /* chips fly in after the cover opens */
   const c=seg(p,.16,.3);
@@ -832,15 +844,15 @@ function renderHero(p){
   chapters.inert=showIntro;
   items.forEach((li,i)=>li.classList.toggle('on',i===Math.max(0,k-1)));
   chapters.classList.toggle('done',p>.93);
-  $$('#chapters .end a').forEach(a=>a.tabIndex=p>.93?0:-1);
+  endLink.tabIndex=p>.93?0:-1;
   chapters.style.setProperty('--prog',seg(p,marks[0],.95).toFixed(3));
-  drift.forEach(({s,sp})=>s.style.transform=`translate3d(0,${-p*sp*420}px,0)`);
+  drift.forEach(({d,sp})=>d.style.transform=`translate3d(0,${-p*sp*420}px,0)`);
 }
 
 /* chapter titles jump to their page */
 items.forEach((li,i)=>li.querySelector('h2').addEventListener('click',()=>{
-  const total=hero.offsetHeight-innerHeight;
-  scrollTo({top:hero.offsetTop+total*(marks[i]+.04),behavior:reduce?'auto':'smooth'});
+  if(reduce) return;
+  scrollTo({top:heroT.top+heroT.len*(marks[i]+.04),behavior:reduce?'auto':'smooth'});
 }));
 
 /* ---------- calligraphy section ---------- */
@@ -855,29 +867,39 @@ function renderCal(p){
   calHz.forEach((h,i)=>{
     if(!h) return;
     const local=clamp(p*n-i);
-    h.g.style.opacity=i===idx?1:0;
-    drawHanzi(h,i<idx?1:clamp(local/.82));
+    h.g.style.display=i===idx?'':'none';
+    if(i===idx) drawHanzi(h,clamp(local/.82));
   });
   calItems.forEach((li,i)=>{li.classList.toggle('on',i===idx);li.classList.toggle('done',i<idx||(i===idx&&p*n-i>.84))});
   calStars.forEach((s,i)=>s.classList.toggle('on',i<idx||(i===idx&&p*n-i>.84)));
   if(idx!==lastC){lastC=idx;const [c,py,gloss]=calChars[idx];lbl.innerHTML='';const b=document.createElement('b');b.textContent=c;lbl.append(b,' '+py+' · '+gloss)}
 }
 
-/* ---------- loop with inertia ---------- */
-const prog=el=>{const total=el.offsetHeight-innerHeight;return total>0?clamp(-el.getBoundingClientRect().top/total):0};
-let hT=0,hC=0,cT=0,cC=0,raf=0;
-function tick(){
-  hC+= (hT-hC)*.11; cC+=(cT-cC)*.14;
-  if(Math.abs(hT-hC)<.0004) hC=hT;
-  if(Math.abs(cT-cC)<.0004) cC=cT;
-  renderHero(hC); renderCal(cC);
-  raf=(hC!==hT||cC!==cT)?requestAnimationFrame(tick):0;
+/* ---------- loop ----------
+   Geometry is measured once, against the pinned panel (100svh), not the window:
+   a phone's window height changes as its address bar hides, which would make the book jump. */
+const tracks=[[hero,renderHero],[cal,renderCal]].map(([el,draw])=>({el,draw,pin:el.querySelector('.pin'),top:0,len:1,to:0,at:-1}));
+const [heroT]=tracks;
+function measure(){
+  tracks.forEach(k=>{k.top=k.el.getBoundingClientRect().top+scrollY;k.len=Math.max(1,k.el.offsetHeight-k.pin.offsetHeight)});
 }
-function onScroll(){
-  navState();
-  hT=prog(hero); cT=prog(cal);
-  if(!raf) raf=requestAnimationFrame(tick);
+const aim=()=>tracks.forEach(k=>k.to=clamp((scrollY-k.top)/k.len));
+/* A finger already scrolls smoothly, so touch only needs a light ease; a mouse wheel needs more.
+   Timed in ms, so it feels the same at 60 and 120 Hz. */
+const TAU=matchMedia('(pointer:coarse)').matches?45:130;
+let raf=0,last=0;
+function tick(now){
+  const dt=last?Math.min(50,now-last):16; last=now;
+  const f=1-Math.exp(-dt/TAU); let busy=false;
+  aim();
+  tracks.forEach(k=>{
+    if(k.at===k.to) return;
+    k.at=Math.abs(k.to-k.at)<.0004?k.to:k.at+(k.to-k.at)*f;
+    k.draw(k.at); busy=busy||k.at!==k.to;
+  });
+  if(busy) raf=requestAnimationFrame(tick); else {raf=0;last=0}
 }
+function onScroll(){ navState(); if(!raf) raf=requestAnimationFrame(tick); }
 
 /* ---------- screenshots rail ---------- */
 const rail=$('#rail');
@@ -887,16 +909,21 @@ $('#next').addEventListener('click',()=>step(1));
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
 /* ---------- start ---------- */
-size();
-const ro=new ResizeObserver(()=>{size();renderHero(hC)}); ro.observe(stage);
+size(); navState();
 if(reduce){
-  renderHero(.5); renderCal(.99); navState();
+  renderHero(.5); renderCal(.99);
+  new ResizeObserver(()=>{size();renderHero(.5)}).observe(stage);
   addEventListener('scroll',navState,{passive:true});
 }else{
-  hT=hC=prog(hero); cT=cC=prog(cal);
-  renderHero(hC); renderCal(cC); navState();
+  const settle=()=>{measure();aim();tracks.forEach(k=>k.draw(k.at=k.to))};
+  settle();
+  new ResizeObserver(()=>{size();renderHero(heroT.at)}).observe(stage);
+  let bw=0,bh=0;
+  new ResizeObserver(()=>{ /* rotation, font load, opening an FAQ */
+    const w=document.body.offsetWidth,h=document.body.offsetHeight;
+    if(w!==bw||h!==bh){bw=w;bh=h;measure();onScroll()}
+  }).observe(document.body);
   addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',onScroll);
 }
 }
 </script>
