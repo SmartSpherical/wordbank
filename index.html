@@ -200,7 +200,7 @@ p{margin:0}
 .base{transform:translateZ(1px)}
 .face{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;container-type:size;background:var(--paper);color:var(--ink);font-family:var(--sans)}
 .face.back{transform:rotateY(180deg)}
-.shade{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity;background:linear-gradient(to right,rgba(19,34,37,.4),rgba(19,34,37,.05) 70%)}
+.shade{display:none;position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity;background:linear-gradient(to right,rgba(19,34,37,.4),rgba(19,34,37,.05) 70%)}
 .face.back>.shade{background:linear-gradient(to left,rgba(19,34,37,.4),rgba(19,34,37,.05) 70%)}
 .page{border-radius:0 3px 3px 0;background:linear-gradient(to right,#e4dfd2,var(--paper) 9%,var(--paper) 96%,#ece8dd)}
 .back.page{border-radius:3px 0 0 3px;background:linear-gradient(to left,#e4dfd2,var(--paper) 9%,var(--paper) 96%,#ece8dd)}
@@ -239,7 +239,8 @@ p{margin:0}
 .toc b{order:3;font-weight:500;color:var(--ink2)}
 .quote{font-family:var(--serif);font-style:italic;font-size:clamp(15px,6.6cqw,22px);line-height:1.3;color:var(--ink2)}
 .chips{display:flex;flex-wrap:wrap;gap:1.6cqw}
-.chip{padding:.35em .7em;border-radius:999px;background:#e6eee6;color:#1d4b4b;font-weight:600;font-size:clamp(13px,4.8cqw,16px);will-change:transform,opacity}
+.chip{padding:.35em .7em;border-radius:999px;background:#e6eee6;color:#1d4b4b;font-weight:600;font-size:clamp(13px,4.8cqw,16px)}
+.flying .chip{will-change:transform,opacity}
 .chip.x{background:none;color:#a7a39a;text-decoration:line-through;box-shadow:inset 0 0 0 1px #d8d3c6}
 .hw{font-family:var(--serif);font-weight:600;font-size:clamp(34px,17cqw,62px);line-height:.9}
 .pos{font-family:var(--serif);font-style:italic;color:var(--teal);font-size:clamp(15px,6cqw,20px)}
@@ -274,12 +275,17 @@ p{margin:0}
   .hero{height:480vh}
   .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) auto;align-items:stretch;padding:64px 16px 18px;gap:6px}
   .stage{order:-1}
+  /* same glow, cut at the screen edge so the off-screen part takes no memory */
+  .lamp{width:100vw;height:calc(150vw - 48px);aspect-ratio:auto;background:radial-gradient(circle calc(75vw - 24px),rgba(232,240,214,.22),rgba(232,240,214,.06) 45%,transparent 70%)}
   .copy{align-self:end}
   .hero h1{font-size:clamp(32px,8.6vw,44px);margin-bottom:12px}
   .kicker{font-size:18px;margin-bottom:6px}
   .hero .lede{font-size:16px;margin-bottom:18px}
   .hint{display:none}
   .chapters{padding-left:18px}
+  /* the headline fades out before the first chapter fades in, and the reverse */
+  .intro,.chapters{transition:opacity .18s,transform .18s}
+  .copy.open .chapters,.copy:not(.open) .intro{transition-delay:.18s}
   /* chapters share one cell and crossfade, so nothing reflows while scrolling */
   .chapters{display:grid;align-content:start}
   .chapters li{grid-area:1/1;padding:4px 0;opacity:0;transition:opacity .25s}
@@ -339,7 +345,7 @@ p{margin:0}
 .gl li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid rgba(217,227,204,.16);align-items:baseline}
 .gl h3{font-size:clamp(26px,2.6vw,34px);color:var(--mist)}
 .gl p{color:var(--soft)}
-.phone{border-radius:30px;padding:10px;background:linear-gradient(160deg,#2b5a5e,#0b2224);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.1);max-width:340px;justify-self:center}
+.phone{border-radius:30px;padding:10px;background:linear-gradient(160deg,#2b5a5e,#0b2224);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.1);width:100%;max-width:340px;justify-self:center}
 .phone img{border-radius:22px;width:100%}
 @media(max-width:820px){.practice .wrap{grid-template-columns:minmax(0,1fr)}.gl li{grid-template-columns:minmax(0,1fr)}}
 
@@ -766,7 +772,7 @@ function drawHanzi(h,f){
     if(t!==s.t){
     s.t=t;
     s.p.style.strokeDashoffset=s.len*(1-t);
-    s.p.style.visibility=t>0?'visible':'hidden';
+    s.p.style.visibility=t>0?'':'hidden'; /* '' so strokes stay hidden with their page */
     }
     if(t>0&&t<1) active={s,t};
   });
@@ -780,7 +786,7 @@ function drawHanzi(h,f){
 const hero=$('#top'), stage=$('#stage'), book=$('#book'), lamp=$('#lamp'), floor=$('#floor');
 const leaves=[0,1,2,3].map(i=>$('.leaf[data-i="'+i+'"]'));
 const intro=$('#intro'), chapters=$('#chapters'), items=$$('#chapters li[data-k]');
-const chips=$$('#chips .chip');
+const chipBox=$('#chips'), chips=$$('#chips .chip');
 const bookHz=makeHanzi($('#bookHanzi'),'水','#132225');
 const bookStars=$$('#bookStars i');
 const turns=[[.05,.2],[.31,.45],[.54,.68],[.76,.9]];
@@ -791,13 +797,16 @@ let W=300;
 /* drifting words behind the book */
 const words=['water','agua','eau','Wasser','水','みず','물','вода','ماء','पानी','livre','Buch','本','책','книга','كتاب','पुस्तक','libro','word','palabra','mot','Wort','字','단어','слово','كلمة','शब्द'];
 const gl=$('#glyphs');
-const drift=[.4,.75,1.1].map(sp=>{const d=document.createElement('div');gl.appendChild(d);return {d,sp}});
+/* phones move the words as one layer, to save graphics memory */
+const drift=(matchMedia('(max-width:899px)').matches?[.75]:[.4,.75,1.1]).map(sp=>{const d=document.createElement('div');gl.appendChild(d);return {d,sp}});
 words.forEach((w,i)=>{
   const s=document.createElement('span'); s.textContent=w;
   s.style.cssText=`left:${i*37%100}%;top:${i*53%100}%;font-size:${18+(i*29%54)}px`;
-  drift[i%3].d.appendChild(s);
+  drift[i%drift.length].d.appendChild(s);
 });
 /* one fold shadow per page face, so a turn only changes that element's opacity */
+const faces=leaves.map(l=>['front','back'].map(c=>l.querySelector('.face.'+c)));
+const show=(el,on)=>{const v=on?'':'hidden';if(el.style.visibility!==v)el.style.visibility=v};
 const shades=leaves.map(l=>[...l.querySelectorAll('.face')].map(f=>{const d=document.createElement('div');d.className='shade';f.appendChild(d);return d}));
 
 function size(){
@@ -819,10 +828,18 @@ function renderHero(p){
     const a=t[i], bend=Math.sin(Math.PI*a);
     const z=lerp((5-i)*1.2,(i+1)*1.2,a)+bend*W*.05;
     l.style.transform=`translateZ(${z}px) rotateY(${-180*a}deg)`;
-    shades[i].forEach(d=>d.style.opacity=(bend*.9).toFixed(3));
+    /* the fold shadow exists only while its page is turning, on the side facing you */
+    const turning=a>0&&a<1;
+    shades[i].forEach((d,b)=>{const on=turning&&(b?a>.45:a<.55);d.style.display=on?'block':'none';if(on)d.style.opacity=(bend*.9).toFixed(3)});
+    /* pages covered by another page aren't drawn; each is readied shortly before it's
+       uncovered, front and back at different moments so the work isn't all on one frame.
+       The cover's inside always stays: its edges frame the open book. */
+    show(faces[i][0],a<.55&&(i===0||p>turns[i-1][0]-.05));
+    show(faces[i][1],p>turns[i][0]-.025&&(i===0||i===3||t[i+1]<1));
   });
   /* chips fly in after the cover opens */
   const c=seg(p,.16,.3);
+  chipBox.classList.toggle('flying',c>0&&c<1);
   chips.forEach((el,i)=>{
     const k=clamp(c*1.7-i*.11);
     const e=1-(1-k)**3;
@@ -837,6 +854,7 @@ function renderHero(p){
   /* copy */
   const k=marks.filter(m=>p>=m).length;
   const showIntro=p<marks[0]*.85;
+  intro.parentElement.classList.toggle('open',!showIntro);
   intro.style.opacity=showIntro?1:0; intro.style.transform=showIntro?'none':'translateY(-16px)';
   intro.style.pointerEvents=showIntro?'auto':'none';
   intro.inert=!showIntro;
