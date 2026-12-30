@@ -28,5 +28,5 @@
 - [Google Play](https://play.google.com/store/apps/details?id=com.smartspherical.wordbank): install the app
 - [Website](https://smartspherical.github.io/wordbank/): features, recordings and questions
 - [Browser demo](https://smartspherical.github.io/wordbank/try/): flashcards, quiz and calligraphy with four of the topics
-- [Trailer](https://www.youtube.com/watch?v=Ng0H7uWeRL0): 48 seconds
+- [Trailer](https://www.youtube.com/watch?v=PLmR_0ZqeBM): 48 seconds
 - [Privacy policy](https://smartspherical.github.io/WordBank-Privacy-Policy/): what is stored and what is sent

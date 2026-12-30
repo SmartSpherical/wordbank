@@ -94,9 +94,9 @@
       "name": "WordBank trailer",
       "description": "A 48-second trailer for WordBank, a vocabulary builder for Android in eleven languages.",
       "thumbnailUrl": "https://smartspherical.github.io/wordbank/video/trailer.jpg",
-      "uploadDate": "2026-12-22T22:59:57-08:00",
+      "uploadDate": "2026-12-30T05:28:33-08:00",
       "duration": "PT48S",
-      "embedUrl": "https://www.youtube.com/embed/Ng0H7uWeRL0"
+      "embedUrl": "https://www.youtube.com/embed/PLmR_0ZqeBM"
     },
     {
       "@type": "FAQPage",
@@ -668,7 +668,7 @@ footer .credit{flex-basis:100%;font-size:13px;opacity:.8}
     <h2 id="vd-h">See it move</h2>
     <p class="lede">The trailer, then three short recordings of the app itself. You can also <a href="try/">try three of the games in your browser</a>.</p>
     <div class="clips">
-      <figure><a class="yt" id="yt" href="https://www.youtube.com/watch?v=Ng0H7uWeRL0"><img src="video/trailer.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Play the 48-second WordBank trailer"><i aria-hidden="true"></i></a><figcaption>The trailer, 48 seconds. Plays from YouTube.</figcaption></figure>
+      <figure><a class="yt" id="yt" href="https://www.youtube.com/watch?v=PLmR_0ZqeBM"><img src="video/trailer.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Play the 48-second WordBank trailer"><i aria-hidden="true"></i></a><figcaption>The trailer, 48 seconds. Plays from YouTube.</figcaption></figure>
       <figure><video src="video/scan.mp4" poster="video/scan.jpg" width="540" height="960" controls muted loop playsinline preload="none" aria-label="Screen recording: words read from a photo of a German menu, then looked up"></video><figcaption>Words from a photo of a menu</figcaption></figure>
       <figure><video src="video/word.mp4" poster="video/word.jpg" width="540" height="960" controls muted loop playsinline preload="none" aria-label="Screen recording: a French word shown in Japanese and Chinese"></video><figcaption>One word in three languages</figcaption></figure>
       <figure><video src="video/brush.mp4" poster="video/brush.jpg" width="540" height="960" controls muted loop playsinline preload="none" aria-label="Screen recording: stroke order for the character for water, then tracing it for a score"></video><figcaption>Stroke order, then your turn</figcaption></figure>
@@ -775,7 +775,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS='http://www.w3.org/2000/svg';
 
 /* ---------- trailer: nothing loads from YouTube until it's asked for ---------- */
-$('#yt').addEventListener('click',e=>{e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/Ng0H7uWeRL0?autoplay=1&playsinline=1';f.title='WordBank trailer';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';e.currentTarget.replaceWith(f)});
+$('#yt').addEventListener('click',e=>{e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/PLmR_0ZqeBM?autoplay=1&playsinline=1';f.title='WordBank trailer';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';e.currentTarget.replaceWith(f)});
 
 /* ---------- nav ---------- */
 const nav=$('#nav');
