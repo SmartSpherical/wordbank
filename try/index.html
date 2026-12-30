@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try WordBank in your browser: flashcards, quiz and calligraphy</title>
+<meta name="description" content="A small browser version of three WordBank games, using four of the app's word lists in 11 languages. No sign-up, no ads, nothing saved.">
+<link rel="canonical" href="https://smartspherical.github.io/wordbank/try/">
+<meta name="theme-color" content="#0c2629">
+<meta property="og:title" content="Try WordBank in your browser">
+<meta property="og:description" content="Three of the app's games with real word lists in 11 languages. No sign-up.">
+<meta property="og:image" content="https://smartspherical.github.io/wordbank/img/og-image.jpg">
+<meta property="og:url" content="https://smartspherical.github.io/wordbank/try/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url(../fonts/cormorant.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Manrope;src:url(../fonts/manrope.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--deep:#0c2629;--deep2:#113438;--deep3:#18454a;--cream:#f4f1ea;--soft:#a8bcbb;--sage:#b5c79a;--paper:#fbf9f3;--ink:#132225;--ok:#2e9e5b;--bad:#c9432f;--c:#4f5bd5;--c2:#363e96}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 70% 0,var(--deep3),var(--deep) 65%) fixed;color:var(--cream);font:16px/1.5 Manrope,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:600 24px "Cormorant Garamond",serif}
+header img{width:32px;height:32px;border-radius:9px}
+header span{margin-left:auto;color:var(--soft);font-size:14px}
+h1{font:600 clamp(34px,9vw,46px)/1 "Cormorant Garamond",serif;margin:0 0 8px}
+p{margin:0 0 18px;color:var(--soft)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+label{font-size:14px;color:var(--soft)}
+select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 12px;border-radius:14px;border:1px solid #d9e3cc55;background:var(--deep2);color:var(--cream);font:600 16px Manrope,sans-serif}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+button{font:600 16px Manrope,sans-serif;cursor:pointer;color:inherit}
+.tabs button{min-height:48px;border-radius:14px;border:1px solid #d9e3cc55;background:none}
+.tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.bar{display:flex;gap:4px;margin:0 0 12px}.bar i{flex:1;height:6px;border-radius:3px;background:#ffffff26}.bar .y{background:var(--ok)}.bar .n{background:var(--bad)}.bar .now{background:var(--cream)}
+.card{position:relative;width:100%;min-height:330px;border:0;border-radius:28px;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px;text-align:center}
+.card b{font-size:clamp(34px,10vw,54px);font-weight:500;line-height:1.15;overflow-wrap:anywhere}
+.card em{font-style:normal;font-size:24px}.card small{position:absolute;bottom:20px;opacity:.8;font-size:14px}
+.quiz .card{min-height:190px;padding:40px 24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.b{min-height:52px;border-radius:26px;border:1px solid #d9e3cc77;background:none;padding:0 18px}
+.b.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.say{margin-top:12px}
+.opts{display:grid;gap:10px;margin-top:14px}.opts button{min-height:54px;border-radius:18px;border:1.5px solid #d9e3cc55;background:#ffffff0d;padding:10px 16px;text-align:start}
+.opts .right{background:var(--ok);border-color:var(--ok);color:#fff}.opts .wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:24px;background:#f7f1e3;touch-action:none;cursor:crosshair}
+.chars{display:flex;gap:8px;margin-bottom:12px}.chars button{width:56px;height:56px;font-size:26px;border-radius:16px;border:1px solid #d9e3cc55;background:none}.chars [aria-pressed=true]{background:#8a6a32;border-color:#8a6a32}
+.res{min-height:30px;margin:12px 0 0;font-size:18px;color:var(--cream)}
+.done{background:var(--deep2);border-radius:24px;padding:26px}.done h2{font:600 32px/1.1 "Cormorant Garamond",serif;margin:0 0 10px}
+.get{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:26px;background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none}
+footer{margin-top:34px;padding-top:20px;border-top:1px solid #ffffff1f;font-size:14px;color:var(--soft)}footer a{color:var(--sage)}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../"><img src="../img/icon-192.png" alt="">WordBank</a><span>Browser demo</span></header>
+<h1>Try three of the games</h1>
+<p>Same word lists as the Android app. Nothing to sign up for, and nothing is saved.</p>
+<div class="row"><label>I'm learning<select id="to"></select></label><label>I speak<select id="from"></select></label></div>
+<label>Words<select id="topic"><option value="food">Food and drink</option><option value="everyday">Everyday</option><option value="travel">Travel</option><option value="directions">Getting around</option></select></label>
+<div class="tabs" id="tabs"><button data-g="cards">Flashcards</button><button data-g="quiz">Quiz</button><button data-g="trace">Calligraphy</button></div>
+<section id="stage" aria-live="polite"></section>
+<footer>This demo has 4 of the app's 14 topics and none of the dictionary lookups, photo scanning or saved progress. Those are in the <a data-play="footer" href="#">Android app</a>, which is free with ads. Stroke data: <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, copyright Arphic Technology and Shaunak Kishore, <a href="../ARPHICPL.TXT">Arphic Public License</a>.</footer>
+</main>
+<script src="words.js"></script><script src="../strokes.js"></script>
+<script>
+const LANGS=[['en','English'],['zh-CN','简体中文'],['zh-TW','繁體中文'],['es','Español'],['fr','Français'],['de','Deutsch'],['ja','日本語'],['ko','한국어'],['ru','Русский'],['ar','العربية'],['hi','हिन्दी']];
+const $=s=>document.querySelector(s),stage=$('#stage'),to=$('#to'),from=$('#from'),topic=$('#topic');
+const play=m=>'https://play.google.com/store/apps/details?id=com.smartspherical.wordbank&referrer='+encodeURIComponent('utm_source=website&utm_medium='+m+'&utm_campaign=demo');
+document.querySelectorAll('[data-play]').forEach(a=>a.href=play(a.dataset.play));
+LANGS.forEach(([c,n],i)=>{to.add(new Option(n,i));from.add(new Option(n,i))});to.value=3;from.value=0;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const word=(t,i)=>el(t,{lang:LANGS[i][0],dir:'auto'});
+let game='cards',run=0;
+// Words that look the same in both languages, such as "taxi", teach nothing here.
+const pool=()=>WORDS[topic.value].filter(w=>w[to.value].toLowerCase()!==w[from.value].toLowerCase());
+const bar=(marks,n)=>el('div',{className:'bar',ariaHidden:'true'},...Array.from({length:n},(_,i)=>el('i',{className:marks[i]===undefined?(i===marks.length?'now':''):marks[i]?'y':'n'})));
+function say(text){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=LANGS[to.value][0];speechSynthesis.speak(u)}
+function done(marks){const y=marks.filter(Boolean).length,n=marks.length-y;
+ stage.replaceChildren(bar(marks,marks.length),el('div',{className:'done'},el('h2',{textContent:`${y} of ${marks.length}`}),
+  el('p',{textContent:(y?`In the app, the ${y===1?'one':y} you knew would come back tomorrow, then after 3, 7, 14 and 30 days if you keep getting ${y===1?'it':'them'} right. `:'')+(n?`The ${n===1?'one':n} you missed would be due again straight away.`:'')}),
+  el('div',{className:'two'},el('button',{className:'b',textContent:'Play again',onclick:start}),el('a',{className:'get',href:play(game),textContent:'Get the app',style:'justify-content:center'}))))}
+function cards(){const id=run,deck=shuffle(pool()).slice(0,10),marks=[];
+ const next=()=>{if(id!==run)return;const w=deck[marks.length];if(!w)return done(marks);
+  const b=word('b',to.value),m=word('em',from.value);b.textContent=w[to.value];
+  const hint=el('small',{textContent:'Tap to flip'}),c=el('button',{className:'card'},b,hint);
+  const mark=v=>()=>{marks.push(v);next();stage.querySelector('.card')?.focus({preventScroll:true})};
+  const two=el('div',{className:'two',style:'visibility:hidden'},el('button',{className:'b',textContent:'Again',onclick:mark(false)}),el('button',{className:'b ok',textContent:'Got it',onclick:mark(true)}));
+  c.onclick=()=>{if(m.isConnected)return;m.textContent=w[from.value];hint.remove();c.append(m);two.style.visibility='';};
+  stage.replaceChildren(bar(marks,deck.length),c,two,el('button',{className:'b say',textContent:'Hear it',onclick:()=>say(w[to.value])}))};next()}
+function quiz(){const id=run,all=pool(),deck=shuffle(all).slice(0,10),marks=[];
+ const next=()=>{if(id!==run)return;const w=deck[marks.length];if(!w)return done(marks);
+  // As in the app, questions alternate direction.
+  const [q,a]=marks.length%2?[from.value,to.value]:[to.value,from.value];
+  const others=[...new Map(shuffle(all).filter(o=>o[a]!==w[a]&&o[q]!==w[q]).map(o=>[o[a],o])).values()].slice(0,3);
+  const b=word('b',q);b.textContent=w[q];let answered=false;
+  const opts=el('div',{className:'opts'},...shuffle([w,...others]).map(o=>{const k=word('button',a);k.textContent=o[a];k.onclick=()=>{if(answered)return;answered=true;const ok=o===w;k.className=ok?'right':'wrong';
+   if(!ok)[...opts.children].find(x=>x.textContent===w[a]).className='right';setTimeout(()=>{if(id!==run)return;marks.push(ok);next()},ok?700:1600)};return k}));
+  stage.replaceChildren(bar(marks,deck.length),el('div',{className:'quiz'},el('div',{className:'card'},b),opts))};next()}
+const MEAN={水:'shuǐ · water',字:'zì · character, word',学:'xué · to learn',言:'yán · speech'};let char='水';
+function trace(){const id=run,S=640,N=160,d=HANZI[char],paths=d.s.map(p=>new Path2D(p)),cv=el('canvas',{width:S,height:S,ariaLabel:'Trace '+char}),x=cv.getContext('2d');
+ const fit=(c,s)=>{c.translate(s*.07,s*.79);c.scale(s*.86/1024,-s*.86/1024)};
+ let ink=[],cur=null,demo=0;
+ const strokes=(c,s,list)=>{c.lineCap='round';c.strokeStyle='#1b1b21';for(const l of list)for(let i=0;i<l.length;i++){const a=l[Math.max(0,i-1)],b=l[i];c.lineWidth=b[2]*s;c.beginPath();c.moveTo(a[0]*s,a[1]*s);c.lineTo(b[0]*s+.01,b[1]*s);c.stroke()}};
+ const draw=()=>{x.clearRect(0,0,S,S);x.strokeStyle='#d6b9a0';x.lineWidth=2;x.setLineDash([10,9]);x.beginPath();for(const l of[[0,0,S,S],[S,0,0,S],[S/2,0,S/2,S],[0,S/2,S,S/2]]){x.moveTo(l[0],l[1]);x.lineTo(l[2],l[3])}x.stroke();x.setLineDash([]);
+  x.save();fit(x,S);x.fillStyle='#cdc4b4';paths.forEach(p=>x.fill(p));
+  if(demo)paths.forEach((p,i)=>{const k=Math.min(1,demo-i);if(k<=0)return;const m=d.m[i],len=m.slice(1).map((q,j)=>Math.hypot(q[0]-m[j][0],q[1]-m[j][1])),tot=len.reduce((a,b)=>a+b,0);x.save();x.clip(p);x.strokeStyle='#c62828';x.lineWidth=170;x.lineCap=x.lineJoin='round';x.setLineDash([tot*k+(k===1?200:0),9999]);x.beginPath();m.forEach((q,j)=>j?x.lineTo(...q):x.moveTo(...q));x.stroke();x.restore()});
+  x.restore();strokes(x,S,cur?[...ink,cur]:ink)};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ cv.onpointerdown=e=>{if(demo)return;cv.setPointerCapture(e.pointerId);cur=[[...pos(e),.055]];draw()};
+ cv.onpointermove=e=>{if(!cur)return;const p=pos(e),l=cur.at(-1),mv=Math.hypot(p[0]-l[0],p[1]-l[1]);if(mv<.004)return;cur.push([...p,l[2]*.7+.3*Math.max(.022,Math.min(.055,.055-mv*1.2))]);draw()};
+ cv.onpointerup=cv.onpointercancel=()=>{if(cur)ink.push(cur);cur=null;res.textContent='';draw()};
+ // The app's scoring: cover the character, and stay on it.
+ const mask=f=>{const c=el('canvas',{width:N,height:N}).getContext('2d',{willReadFrequently:true});f(c);const p=c.getImageData(0,0,N,N).data;return Array.from({length:N*N},(_,i)=>p[i*4+3]>96)};
+ const grow=(m,r)=>{let o=m;for(const st of[1,N]){const q=Array(N*N).fill(false);o.forEach((v,i)=>{if(v)for(let k=-r;k<=r;k++){const j=i+k*st;if(j>=0&&j<N*N&&(st===N||(j/N|0)===(i/N|0)))q[j]=true}});o=q}return o};
+ const check=()=>{if(!ink.length){res.textContent='Trace the grey character first.';return}
+  const t=mask(c=>{fit(c,N);paths.forEach(p=>c.fill(p))}),k=mask(c=>strokes(c,N,ink)),nk=grow(k,2),nt=grow(t,5);
+  const share=(a,b)=>a.reduce((n,v,i)=>n+(v&&b[i]),0)/a.filter(Boolean).length,cov=share(t,nk),acc=share(k,nt),sc=Math.floor(200*cov*acc/(cov+acc||1)),st=sc>=80?3:sc>=60?2:sc>=40?1:0;
+  res.textContent='★'.repeat(st)+'☆'.repeat(3-st)+'  Score: '+sc};
+ const show=()=>{if(demo)return;ink=[];res.textContent='';const t0=performance.now();(function f(t){if(id!==run)return;demo=Math.max(.001,(t-t0)/650);draw();if(demo<paths.length+.6)requestAnimationFrame(f);else{demo=0;draw()}})(t0)};
+ const res=el('p',{className:'res'});
+ stage.replaceChildren(el('div',{className:'chars'},...Object.keys(MEAN).map(c=>{const b=el('button',{textContent:c,lang:'zh-CN',onclick(){char=c;start()}});b.setAttribute('aria-pressed',c===char);return b})),el('p',{textContent:MEAN[char]}),cv,
+  el('div',{className:'two'},el('button',{className:'b',textContent:'Stroke order',onclick:show}),el('button',{className:'b',textContent:'Clear',onclick(){ink=[];res.textContent='';draw()}})),el('div',{style:'margin-top:12px;display:grid'},el('button',{className:'b ok',textContent:'Check',onclick:check})),res);draw()}
+function start(){run++;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===game));stage.style.setProperty('--c',game==='quiz'?'#0e8c7f':'#4f5bd5');stage.style.setProperty('--c2',game==='quiz'?'#0a5f63':'#363e96');({cards,quiz,trace})[game]()}
+$('#tabs').onclick=e=>{if(e.target.dataset.g){game=e.target.dataset.g;start()}};
+let prev=[to.value,from.value];
+to.onchange=from.onchange=()=>{if(to.value===from.value)[to.value,from.value]=[...prev].reverse();prev=[to.value,from.value];start()};
+topic.onchange=start;start();
+</script>
+</body>
+</html>

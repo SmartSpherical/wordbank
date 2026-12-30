@@ -1,0 +1,32 @@
+# WordBank
+
+> WordBank is a vocabulary builder for Android 8.0 and later, published on Google Play by SmartSpherical. People save words they come across, the app looks up definitions, and five games bring the words back on a spaced-review schedule. Free with ads. A one-time purchase removes the ads.
+
+- Package name: com.smartspherical.wordbank
+- Languages (11, for both words and the app's own interface): English, Simplified Chinese, Traditional Chinese, Spanish, French, German, Japanese, Korean, Russian, Arabic, Hindi
+- Not available for iPhone or iPad. There is a small browser demo, but no full web version.
+- No account. Words, groups and progress are stored on the phone.
+
+## What it does
+
+- Add words by typing, pasting a sentence or page, dictating, or scanning a photo. Text in photos is read on the device.
+- Add from 14 ready-made topics, each with 50 words and 30 phrases in every language.
+- See a word in another language and save the translation as its own entry.
+- Practise with Flashcards, Quiz, Spelling, Match and Calligraphy. Calligraphy animates Chinese stroke order and scores tracing out of three stars.
+- Review is a Leitner system with fixed steps: a word returns after 1, 3, 7, 14, then 30 days while answers are right, and straight away after a miss.
+- Share a group of words as a file, and back up or restore everything as a file.
+
+## Limits worth knowing
+
+- Definitions come from Wiktionary, CC-CEDICT, Jisho and the Free Dictionary API, mostly in English. For other main languages, full definitions are machine translated and can be awkward.
+- Language detection is a guess. A word that exists in several languages, such as "playa", can be filed under the wrong one unless the language is chosen first.
+- Looking up new words needs a connection, except in Chinese, whose dictionary is built in.
+- Words that are looked up are sent to those dictionaries and to MyMemory. Sentences being translated are sent to MyMemory. The free version shows Google AdMob ads, which use device identifiers.
+
+## Links
+
+- [Google Play](https://play.google.com/store/apps/details?id=com.smartspherical.wordbank): install the app
+- [Website](https://smartspherical.github.io/wordbank/): features, recordings and questions
+- [Browser demo](https://smartspherical.github.io/wordbank/try/): flashcards, quiz and calligraphy with four of the topics
+- [Trailer](https://www.youtube.com/watch?v=Ng0H7uWeRL0): 48 seconds
+- [Privacy policy](https://smartspherical.github.io/WordBank-Privacy-Policy/): what is stored and what is sent
